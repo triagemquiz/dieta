@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz de Dieta</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    h1 { text-align: center; }
+    .question { font-size: 18px; margin-bottom: 16px; }
+    .options button {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #eeeeee;
+    }
+    .options button:hover { background: #dcdcdc; }
+    .hidden { display: none; }
+    .cta { text-align: center; }
+    .cta button {
+      background: #009ee3;
+      color: white;
+      font-size: 18px;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .cta button:hover { background: #007bb5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz de Dieta Personalizada</h1>
+
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+    </div>
+
+    <div id="result" class="hidden">
+      <h2>Seu plano está pronto!</h2>
+      <p>Com base nas suas respostas, criamos uma dieta ideal para você.</p>
+      <div class="cta">
+        <button onclick="goToPayment()">Acessar Plano Completo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { text: "Qual é seu principal objetivo?", options: ["Emagrecer", "Ganhar massa", "Manter peso"] },
+      { text: "Com que frequência você se exercita?", options: ["Nunca", "1-3x por semana", "4+ vezes por semana"] },
+      { text: "Você tem alguma restrição alimentar?", options: ["Nenhuma", "Sem lactose", "Sem glúten"] }
+    ];
+
+    let currentQuestion = 0;
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const quizEl = document.getElementById('quiz');
+    const resultEl = document.getElementById('result');
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      questionEl.textContent = q.text;
+      optionsEl.innerHTML = '';
+      q.options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.textContent = option;
+        btn.onclick = nextQuestion;
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        quizEl.classList.add('hidden');
+        resultEl.classList.remove('hidden');
+      }
+    }
+
+    function goToPayment() {
+      window.location.href = "https://www.mercadopago.com.br/checkout/v1/payment/redirect/?source=link&preference-id=458668909-7c027914-15b4-4014-b75a-0a487d24dc5a&router-request-id=bfc8787c-75b8-4218-8b13-30c837638e69";
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
